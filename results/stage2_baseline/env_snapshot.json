@@ -1,0 +1,73 @@
+{
+  "os": "Windows-10-10.0.26300-SP0",
+  "python_version": "3.10.21",
+  "python_executable": "D:\\26\\ana\\envs\\pytorch\\python.exe",
+  "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpu_cores_physical": 24,
+  "cpu_cores_logical": 32,
+  "ram_total_gb": 31.8,
+  "ram_available_gb": 15.8,
+  "repo_root": "D:\\26\\三上\\计组\\期末项目\\project\\Qwen3-VL",
+  "repo_commit": "9658872",
+  "gpu": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "compute_capability": [
+      8,
+      9
+    ],
+    "total_vram_mb": 8187.5,
+    "free_vram_mb": 7106.0,
+    "used_vram_mb": 1081.5,
+    "torch_cuda_version": "12.6",
+    "cudnn_version": 91002,
+    "bf16_supported": true,
+    "fp8_e4m3fn_dtype": true,
+    "sdpa_flash_enabled": true,
+    "sdpa_mem_efficient_enabled": true,
+    "sdpa_math_enabled": true,
+    "driver_version": "617.71",
+    "power_limit_w": 80.0,
+    "temperature_c": 40
+  },
+  "packages": {
+    "torch": "2.14.0+cu126",
+    "torchvision": "0.29.0+cu126",
+    "transformers": "5.20.2",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "2.8.0",
+    "safetensors": "0.8.0",
+    "qwen_vl_utils": "installed",
+    "PIL": "12.3.0",
+    "av": "17.1.0",
+    "pynvml": "installed",
+    "bitsandbytes": null,
+    "torchao": null,
+    "flash_attn": null,
+    "triton": null,
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.9",
+    "pytest": "9.2.0",
+    "yaml": "6.0.3"
+  },
+  "model": {
+    "path": "D:\\26\\三上\\计组\\期末项目\\project\\artifacts\\models\\Qwen3-VL-2B-Instruct",
+    "ready": true,
+    "safetensors_files": [
+      "model.safetensors"
+    ],
+    "total_weights_mb": 4058.02,
+    "provenance": {
+      "repo_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "license": "apache-2.0",
+      "local_dir": "D:\\26\\三上\\计组\\期末项目\\project\\artifacts\\models\\Qwen3-VL-2B-Instruct"
+    }
+  },
+  "testset": {
+    "manifest": "D:\\26\\三上\\计组\\期末项目\\project\\Qwen3-VL\\benchmarks\\rtx4060_vl_opt\\configs\\testset_manifest.json",
+    "ready": true,
+    "num_samples": 9,
+    "missing_samples": []
+  }
+}
