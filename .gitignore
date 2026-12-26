@@ -1,0 +1,15 @@
+# Ignore large model weights, caches, and temporary build files
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+*.mp4
+*.avi
+*.mkv
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.log
+tmp/
