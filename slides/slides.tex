@@ -1,0 +1,92 @@
+% 答辩 / 汇报幻灯片（XeLaTeX + Beamer）
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{ctex}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\title[Qwen3-VL 推理优化]{Qwen3-VL 小模型多模态推理优化}
+\subtitle{基于 RTX 4060 (8 GB VRAM) 的视觉编码 + LLM 解码全栈剖析与加速}
+\author{组长：（请填写姓名）}
+\institute{《计算机组成与体系结构》课程期末项目（题目二）}
+\date{2026 年 12 月}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{1. 问题背景与核心挑战}
+  \begin{itemize}
+    \item \textbf{任务目标}：在单机 \textbf{RTX 4060 Laptop (8 GB VRAM, \texttt{sm\_89})} 上优化 \texttt{Qwen/Qwen3-VL-2B-Instruct}（24L ViT + 28L Qwen3 GQA）多模态推理吞吐与延迟。
+    \item \textbf{双阶段异构特征}：
+      \begin{enumerate}
+        \item \textbf{Vision Encoder + Prefill}：高分辨率文档产生近 5,000 视觉 Token，$O(N^2)$ 注意力与激活显存直逼 8 GB OOM 红线。
+        \item \textbf{Autoregressive Decode}：理论受限 GDDR6 带宽（实测 198.7 GB/s $\Rightarrow$ BF16 下界 57.8 tok/s），但 Windows Python Eager 基线实测仅 \textbf{5.74 tok/s}（功耗 12.4 W、频率 315 MHz）$\Rightarrow$ 严重 \textbf{Host-Dispatch Bound}！
+      \end{enumerate}
+    \item \textbf{统一可复现测法}：9 样本本地离线标准集（看图/文档/短视频，Apache-2.0，SHA256 锁定）、CUDA Event 视觉 Hook、零逐字同步 \texttt{TTFTStreamer}、三口径显存与客观质量自动校验。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{2. 优化一：视觉动态分辨率 Pareto 拐点（阶段 3.1）}
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig1_vision_pareto.png}
+  \vspace{-4pt}
+  \footnotesize
+  \begin{itemize}
+    \item \texttt{max\_pixels=512$\times$32$^2$}：\texttt{doc\_03} 视觉编码加速 \textbf{7.85$\times$}（2794 $\to$ 356 ms），TTFT 加速 \textbf{6.59$\times$}，省近 1 GiB 显存，\textbf{6/6 样本 100\% 准确}；压至 \texttt{256$\times$32$^2$} 后密集 OCR 降至 87.8\%。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{3. 优化二：同源权重量化与显存压缩（阶段 3.2）}
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig2_quantization_vram_speed.png}
+  \vspace{-4pt}
+  \footnotesize
+  \begin{itemize}
+    \item \textbf{NF4 4-bit} 静态加载显存降 \textbf{62.9\%}、峰值显存腰斩 \textbf{49.3\%}（2,622 MiB），\textbf{TorchAO FP8} 降 \textbf{32.9\%}，全部 9/9 样本 100\% 无损；证明单批 Eager 解码需结合批处理/C++ 引擎才能释放带宽红利。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{4. 优化三：注意力算子融合消除 $O(N^2)$ OOM（阶段 3.3）}
+  \centering
+  \includegraphics[width=0.92\linewidth]{../figures/fig3_attention_scaling.png}
+  \vspace{-4pt}
+  \footnotesize
+  \begin{itemize}
+    \item 全分辨率高分文档 \texttt{Eager} 单个 $QK^T$ 需 \textbf{11.54 GiB 直接 OOM}，1080p 触发 WDDM 换页慢 \textbf{73.9$\times$}；\texttt{SDPA} 融合核将注意力显存降至 $O(N)$，纯 GPU 下亦提速 1.42--1.48$\times$ 并省 538 MiB。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{5. 优化四：多图 Batching 与 \texttt{llama.cpp} CUDA Roofline 突破（阶段 3.4）}
+  \begin{columns}
+    \column{0.48\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{../figures/fig4_batching_scaling.png}
+    \column{0.52\linewidth}
+      \centering
+      \includegraphics[width=\linewidth]{../figures/fig5_roofline_e2e_overview.png}
+  \end{columns}
+  \footnotesize
+  \begin{itemize}
+    \item \textbf{PyTorch Batching (\texttt{bs=4})}：聚合解码吞吐提升 \textbf{3.53$\times$--3.62$\times$}，NF4 峰值显存仅 1.96 GiB。
+    \item \textbf{\texttt{llama.cpp} CUDA}：消除 Python Host-Dispatch，\texttt{Q8\_0} 达 \textbf{102.9 tok/s}（\textbf{90.7\% 带宽利用率}）；\texttt{Q4\_K\_M} 全分辨 \textbf{144.7 tok/s}（100\% 准确、E2E 8.20$\times$）；叠加 \texttt{p512} 达 \textbf{155.2 tok/s（Decode 27.0$\times$ / E2E 16.09$\times$）}。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{6. 工程交付、上游 PR 与总结}
+  \begin{itemize}
+    \item \textbf{双仓库规范交付}：
+      \begin{itemize}
+        \item 核心仓库：\texttt{cu525/Qwen3-VL}（5 个分阶段功能分支、一键矩阵复现 \texttt{run\_matrix.py}、数据驱动绘图 \texttt{plot\_results.py}、11 项 \texttt{pytest} 全通过）。
+        \item 资料仓库：\texttt{cu525/Qwen3-VL-materials}（方案、来源/许可、决策日志、原始实验日志、PDF 报告与幻灯片）。
+      \end{itemize}
+    \item \textbf{上游 PR 贡献}：\texttt{QwenLM/Qwen3-VL\#2164}（修复 \texttt{web\_demo\_mm.py} 漏传 \texttt{dtype='auto'} 导致消费级显卡 FP32 OOM，已核验去重、状态 OPEN / MERGEABLE）。
+    \item \textbf{总结建议}：RTX 4060 8 GB 交互部署首选 \texttt{llama.cpp Q4\_K\_M}（144.7 tok/s, 100\% 准确）；PyTorch 生态开发首选 \texttt{SDPA + p512 + NF4 + bs=4}（1.96 GiB 峰值显存）。
+  \end{itemize}
+\end{frame}
+
+\end{document}

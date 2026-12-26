@@ -1,0 +1,192 @@
+% 《计算机组成与体系结构》课程项目报告（基于官方 LaTeX 模板编译）
+% 编译命令：xelatex report.tex（运行两次以稳定交叉引用）
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  urlcolor=blue!70!black
+}
+
+\ctexset{
+  section = {
+    format = {\heiti\bfseries\zihao{3}},
+    name = {,、},
+    number = \chinese{section},
+    aftername = {},
+    beforeskip = 16pt plus 4pt,
+    afterskip = 8pt plus 2pt,
+  },
+  subsection = {
+    format = {\heiti\bfseries\zihao{4}},
+    beforeskip = 10pt plus 2pt,
+    afterskip = 4pt plus 1pt,
+  }
+}
+
+\begin{document}
+
+\begin{center}
+  {\heiti\bfseries\fontsize{20pt}{28pt}\selectfont 《计算机组成与体系结构》课程项目报告}\\[8pt]
+  {\zihao{4} 题目编号与名称：题目（二）多模态与语音 —— Qwen3-VL 小模型多模态推理优化}
+\end{center}
+\vspace{4pt}
+
+\noindent{\heiti\bfseries 队员信息（贡献份额无需填写，将由教师侧 AI 分析三仓库 commit / PR 历史核定）}
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{角色} & \textbf{姓名} & \textbf{学号} \\ \hline
+组长 & （请填写姓名） & （请填写学号） \\ \hline
+\end{tabular}
+\end{center}
+\vspace{4pt}
+
+\noindent{\heiti\bfseries 仓库信息（三仓库一律 public，评分结束后方可转私有）}
+\begin{center}
+\small
+\begin{tabular}{|l|l|}
+\hline
+\textbf{上游原始仓库（fork 来源）} & \url{https://github.com/QwenLM/Qwen3-VL} \\ \hline
+\textbf{核心仓库（代码 + commit 历史）} & \url{https://github.com/cu525/Qwen3-VL} \\ \hline
+\textbf{资料仓库（文档 / 资料 / 日志）} & \url{https://github.com/cu525/Qwen3-VL-materials} \\ \hline
+\textbf{向上游 PR} & \url{https://github.com/QwenLM/Qwen3-VL/pull/2164} \\ \hline
+\end{tabular}
+\end{center}
+
+\section{背景与选题}
+
+视觉语言模型（Vision-Language Model, VLM）在自然图像理解、高分辨率文档解析（OCR）与短视频问答中具有广泛需求。相较于纯文本大语言模型，VLM 推理呈现显著的\textbf{异构两阶段计算特征}：其一为\textbf{视觉编码与预填充阶段（Vision Encoder + LLM Prefill）}，高分辨率图像经切块进入 24 层 ViT 与 DeepStack 融合，计算与注意力显存随视觉 Token 数呈 $O(N^2)$ 扩张，主导首字延迟（TTFT）与峰值显存；其二为\textbf{自回归解码阶段（LLM Decode）}，每步生成单个 Token 需读取全部模型权重与 KV Cache，算术强度极低，理论上受限于显存带宽（Memory-Bandwidth Bound），而在 Windows 消费级 PC 的 Python Eager 运行时下还易陷入宿主机核函数发射瓶颈（Host-Dispatch Bound）。
+
+本项目围绕课程题目（二）\textbf{Qwen3-VL} 方向，选用开源小尺寸多模态模型 \texttt{Qwen/Qwen3-VL-2B-Instruct}（约 2.13B 参数），在单机消费级 \textbf{NVIDIA RTX 4060 Laptop GPU（8 GB VRAM，Ada Lovelace \texttt{sm\_89}）}上开展全栈推理优化。基础版覆盖 8 GB 显存内统一标准测试集搭建、模块级 BF16 基线剖析以及视觉分辨率控制、权重量化与注意力算子优化；进阶版进一步结合 Roofline 带宽模型诊断宿主机调度瓶颈，完成多图左填充批处理与 \texttt{llama.cpp} CUDA 统一真实请求级跨后端对照，并向上游提交经实测验证的低显存修复 PR（\#2164）。
+
+\section{方法与系统结构}
+
+\subsection{模型组成与系统数据流}
+\texttt{Qwen/Qwen3-VL-2B-Instruct} 由 24 层 ViT 视觉编码器（\texttt{hidden\_size=1024}，16 头，空间压缩比 $32\times$，时间压缩比 $2\times$，第 5/11/17 层 DeepStack 融合，约 0.41B 参数）与 28 层 Qwen3 解码器（\texttt{hidden\_size=2048}，GQA 16 Q-heads / 8 KV-heads，\texttt{head\_dim=128}，约 1.72B 参数）组成。在 BF16 精度下，单 Token 的 KV Cache 占用为：
+\[
+\mathrm{KV}_{\mathrm{token}} = 28 \times 2 \times 8 \times 128 \times 2\text{ B} = 112\text{ KiB/token}
+\]
+整体数据流为：磁盘多媒体文件 $\xrightarrow{\text{CPU PyAV/PIL}}$ 主机内存（32 GB）$\xrightarrow{\text{PCIe H2D}}$ 24 层 ViT（生成视觉 Token）$\rightarrow$ 28 层 LLM Prefill（写入 KV Cache 并输出首字）$\rightarrow$ 自回归 Decode（逐 Token 访存 GDDR6 权重与 KV Cache）。
+
+\subsection{四维单变量递进优化方案}
+\begin{enumerate}
+  \item \textbf{视觉输入侧动态像素与帧数控制（阶段 3.1）}：扫描 \texttt{max\_pixels}（不裁剪、$1024\times 32^2$、$512\times 32^2$、$256\times 32^2$）与短视频抽帧数（4/8/16 帧），定位速度–显存–质量 Pareto 拐点。
+  \item \textbf{权重量化与显存压缩（阶段 3.2）}：在同一份 HF Revision 权重上依次评估 BF16、FP16、\texttt{TorchAO FP8 Weight-Only}、\texttt{BitsAndBytes INT8} 与 \texttt{NF4 4-bit}，并核验官方 \texttt{Qwen3-VL-2B-Instruct-FP8} 在 Windows 下的加载与算子依赖。
+  \item \textbf{注意力算子与编译后端（阶段 3.3）}：对比 \texttt{Eager}、\texttt{SDPA-Math}、\texttt{SDPA-MemEfficient} 与 \texttt{SDPA-Auto}，并实测 Windows 下 \texttt{torch.compile}（\texttt{aot\_eager}/\texttt{cudagraphs}/\texttt{inductor}）兼容性。
+  \item \textbf{批处理与 C++ CUDA 推理引擎（阶段 3.4）}：通过 PyTorch 左填充多图批处理（\texttt{bs=1,2,4}）摊销 Host-Dispatch 开销，并引入 \texttt{llama.cpp} CUDA（\texttt{b13543}，\texttt{-ngl 99 -fa on}）在完全一致的真实图像请求下对比 \texttt{Q8\_0}、\texttt{Q4\_K\_M} 与 \texttt{Q4\_K\_M + p512} 组合栈。
+\end{enumerate}
+
+\section{实验设置}
+
+\subsection{软硬件环境与带宽基线}
+实验平台为 Windows 11（10.0.26300），Intel Core i9-14900HX（24 核 32 线程），32 GB RAM（接通电源），GPU 为 NVIDIA GeForce RTX 4060 Laptop（8188 MiB GDDR6，80 W TGP，Driver 617.71，CUDA 12.6）。使用 1.87 GB BF16 张量连续读取测得本机有效显存带宽为 \textbf{198.7 GB/s}（核心频率 2610 MHz、显存频率 8001 MHz，达理论 256 GB/s 的 77.6\%）。软件栈为 Python 3.10.21、PyTorch 2.14.0+cu126、transformers 5.20.2、\texttt{qwen-vl-utils 0.0.14}、PyAV 17.1.0、bitsandbytes 0.51.0、torchao 0.18.0 及 \texttt{llama.cpp} CUDA \texttt{b13543}。
+
+\subsection{输入数据来源、版本与统一测法}
+模型权重均采用 Apache-2.0 官方开源版本，Revision 锁定为 \texttt{Qwen3-VL-2B-Instruct}（\texttt{89644892}）、\texttt{FP8}（\texttt{46485250}）与 \texttt{GGUF}（\texttt{52d6c8ff}）。标准测试集包含 9 条本地离线样本（全部源自 \texttt{QwenLM/Qwen3-VL} @ \texttt{9658872}，Apache-2.0，加载时自动 SHA256 校验）：看图理解 3 条（含 1080p 场景）、文档/OCR 3 条（含 1920$\times$2640 中文数学解析压力样本 \texttt{doc\_03\_math\_zh}）与短帧视频 3 条（PyAV 确定性均匀采样 8 帧）。
+
+所有单请求实验统一贪心解码、\texttt{max\_new\_tokens=128}、1 次 Warmup + 3 次重复取均值。计时采用挂载于 \texttt{model.model.visual} 的 \texttt{torch.cuda.Event} 精确测量 Vision Encoder 耗时，并用仅在首字同步的 \texttt{TTFTStreamer} 隔离 TTFT 与自回归 Decode（按 $\text{generated\_tokens}-1$ 计算 TPOT/TPS），避免逐 Token 同步失真。显存严格区分 PyTorch 净峰值（\texttt{allocated}）、缓存峰值（\texttt{reserved}）与 NVML 20 ms 轮询整卡峰值（注明 WDDM 桌面占用约 1.0--2.3 GiB）。质量通过多别名客观关键词组（\texttt{src/quality.py}）自动核验。
+
+\section{结果与分析}
+
+\subsection{核心消融汇总数据表}
+表~\ref{tab:master} 汇总了在统一 6 条图像/文档真实请求口径下的关键阶段对比（阶段 3.2 同源量化亦在 9 样本全量下完成验证）：
+
+\begin{table}[H]
+\centering
+\caption{Qwen3-VL-2B-Instruct 在 RTX 4060 (8 GB) 上的多维推理优化总览（6 图像/文档统一真实请求）}
+\label{tab:master}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{配置方案} & \textbf{Vis/Prompt} & \textbf{Decode} & \textbf{TPOT} & \textbf{E2E} & \textbf{Peak Alloc/NVML} & \textbf{质量} & \textbf{加速比} \\
+ & \textbf{(ms)} & \textbf{(tok/s)} & \textbf{(ms)} & \textbf{(ms)} & \textbf{(MiB)} & \textbf{(\%)} & \textbf{(Dec / E2E)} \\
+\midrule
+HF BF16 + SDPA 基线 & 1195.9 & 5.74 & 174.2 & 8336.0 & 5176 / 7888 & 100.0 & 1.00$\times$ / 1.00$\times$ \\
+3.1 视觉: \texttt{p512} & \textbf{455.4} & 5.66 & 176.8 & 9766.1$^\dagger$ & 4187 / 6780 & 100.0 & TTFT \textbf{2.63$\times$} \\
+3.2 量化: TorchAO FP8 (9样) & 1010.2 & 4.88 & 204.9 & 6837.9 & \textbf{3473} / 6204 & 100.0 & VRAM \textbf{-32.9\%} \\
+3.2 量化: BnB NF4 (9样) & 1067.1 & 5.36 & 186.7 & 5963.0 & \textbf{2622} / $\sim$5000 & 100.0 & VRAM \textbf{-49.3\%} \\
+3.3 注意力: Eager (\texttt{p512}) & 594.2 & 5.14 & 194.6 & 10484 & 4725 / 7200 & 100.0 & 全分辨 \textbf{OOM} \\
+3.3 注意力: SDPA-MemEff (\texttt{p512}) & 460.6 & 5.83 & 171.5 & 9496.3 & 4187 / 6780 & 100.0 & Vis \textbf{1.42$\times$} \\
+3.4A 批处理: HF NF4 \texttt{bs=4} & Vis -53\% & \textbf{17.38}* & --- & 15444* & \textbf{1964} / 3784 & 95.0 & \textbf{3.62$\times$} vs \texttt{bs=1} \\
+3.4C \texttt{llama.cpp} Q8\_0 (全) & 632.9 & \textbf{102.91} & \textbf{9.72} & \textbf{1102.1} & --- / 6034 & \textbf{100.0} & \textbf{17.9$\times$ / 7.56$\times$} \\
+3.4D \texttt{llama.cpp} Q4\_K\_M (全) & 637.3 & \textbf{144.69} & \textbf{6.91} & \textbf{1016.9} & --- / 5319 & \textbf{100.0} & \textbf{25.2$\times$ / 8.20$\times$} \\
+3.4E \texttt{llama.cpp} Q4+\texttt{p512} & \textbf{166.5} & \textbf{155.15} & \textbf{6.45} & \textbf{518.1} & --- / \textbf{4999} & 94.5 & \textbf{27.0$\times$ / 16.09$\times$} \\
+\bottomrule
+\end{tabular}}
+\\[2pt]
+{\scriptsize *批处理行报告 4 请求总 E2E 耗时与聚合步解码吞吐（\texttt{max\_new\_tokens=64, ignore\_eos}）；$^\dagger$\texttt{p512} 下自然 EOS 生成略长故 E2E 为 9766 ms，但 TTFT 降 2.63$\times$。}
+\end{table}
+
+\subsection{分阶段可视化图表与体系结构成因分析}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig1_vision_pareto.png}
+  \caption{阶段 3.1：动态像素预算与视频抽帧数对延迟、视觉 Token 及准确率的影响}
+  \label{fig:vision}
+\end{figure}
+
+如图~\ref{fig:vision} 所示，在 507 万像素中文数学文档 \texttt{doc\_03\_math\_zh} 上，原生基线产生 4,920 个视觉 Token，仅 Vision Encoder 耗时 2,793.6 ms（占 TTFT 的 75.8\%），整卡显存飙至 7,887.6 MiB（96.3\%）。引入 \texttt{max\_pixels=512$\times$32$^2$} 后，视觉 Token 降 90\%，\textbf{Vision 加速 7.85$\times$、TTFT 加速 6.59$\times$、峰值显存直降 988 MiB，且 6/6 样本质量仍为 100\%}；继续压至 \texttt{256$\times$32$^2$} 后密集 OCR 跌至 87.8\%，形成清晰 Pareto 拐点。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig2_quantization_vram_speed.png}
+  \caption{阶段 3.2：同源权重下不同量化方案的显存占用与 Eager PyTorch 解码吞吐对比}
+  \label{fig:quant}
+\end{figure}
+
+如图~\ref{fig:quant} 所示，\texttt{BnB NF4 4-bit} 将峰值显存从 5,175.7 MiB 压至 \textbf{2,621.8 MiB（-49.3\%）}，\texttt{TorchAO FP8} 降至 \textbf{3,472.8 MiB（-32.9\%）}，且 9/9 样本质量均为 100\%。但单请求 Eager 解码吞吐不升反略降（INT8 跌至 1.62 tok/s），根因在于 Windows WDDM 下 Python 逐层发射大量小核，解码期 GPU 功耗仅 12.4 W、核心频率 315 MHz，处于\textbf{Host-Dispatch Bound} 而非访存瓶颈，量化反量化与离群值拆分反而叠加了宿主机开销。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig3_attention_scaling.png}
+  \caption{阶段 3.3：无换页纯 GPU 注意力后端对比与全分辨率 $O(N^2)$ 显存爆炸实证}
+  \label{fig:attn}
+\end{figure}
+
+如图~\ref{fig:attn} 所示，全分辨率下 \texttt{Eager} 注意力在 19,680 ViT patches 的 \texttt{doc\_03} 上仅单个 $QK^T$ 矩阵即需 $16\times 19680^2\times 2\text{ B}=11.54\text{ GiB}$ 直接 OOM；在 1080p \texttt{img\_01} 上触发 WDDM 共享内存 PCIe 换页，耗时 63.2 s（比 SDPA 慢 \textbf{73.9$\times$}）。即使在 \texttt{p512} 纯 GPU 区间，\texttt{SDPA-MemEfficient/Auto} 仍比 \texttt{Eager} 快 1.42--1.48$\times$ 并省 538 MiB 显存。同时实测证实 Windows 下 \texttt{torch.compile} 的 \texttt{inductor}（缺 Triton）与 \texttt{cudagraphs}（\texttt{DynamicCache} 复写冲突）均不可直接提速。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig4_batching_scaling.png}
+  \caption{阶段 3.4A：PyTorch 多图左填充 Batching（\texttt{bs=1,2,4}）聚合吞吐与显存扩展}
+  \label{fig:batch}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{../figures/fig5_roofline_e2e_overview.png}
+  \caption{阶段 3.4B：实测解码吞吐与 GDDR6 带宽 Roofline（198.7 GB/s）对照及端到端延迟演进}
+  \label{fig:roofline}
+\end{figure}
+
+如图~\ref{fig:batch} 与图~\ref{fig:roofline} 所示：在 PyTorch 内将多图批大小增至 \texttt{bs=4}，可近线性摊销 Python 发射开销，聚合解码吞吐提升 \textbf{3.53$\times$--3.62$\times$}（NF4 峰值显存仅 1,963.6 MiB）。进一步切换至 C++ 原生 \texttt{llama.cpp} CUDA 引擎彻底消除 Python 发射瓶颈后，解码吞吐直接贴近硬件显存带宽 Roofline：
+\begin{itemize}
+  \item \texttt{Q8\_0}（1.75 GB 权重）：理论上限 $198.7 / 1.75 = 113.5\text{ tok/s}$，实测 \textbf{102.91 tok/s}（\textbf{带宽利用率 90.7\%}），6/6 样本 100\% 准确，端到端加速 \textbf{7.56$\times$}。
+  \item \texttt{Q4\_K\_M}（1.06 GB 权重）：理论上限 $198.7 / 1.06 = 187.5\text{ tok/s}$，实测 \textbf{144.69 tok/s}（全分辨率 100\% 准确，E2E \textbf{8.20$\times$}）；叠加 \texttt{p512} 像素控制后达 \textbf{155.15 tok/s}（\textbf{Decode 27.0$\times$}），平均 E2E 压至 \textbf{518.1 ms（16.09$\times$ 加速，同 \texttt{p512} 预算比 HF 快 18.85$\times$）}，整卡峰值显存降至 4,999 MiB。
+\end{itemize}
+
+\section{结论}
+
+本项目在单张 RTX 4060 (8 GB) 上完整剖析并优化了 Qwen3-VL-2B-Instruct 多模态推理链路：视觉侧通过 \texttt{max\_pixels=512$\times$32$^2$} 实现高分文档 7.85$\times$ 视觉加速与近 1 GiB 显存节省；量化侧 NF4 实现 49.3\% 峰值显存压缩且零损准确率；算子侧实证了 SDPA 消除 $O(N^2)$ 11.54 GiB OOM 的关键价值；引擎侧通过 \texttt{llama.cpp} CUDA 消除 Windows Python Host-Dispatch 瓶颈，使显存带宽利用率从 9.9\% 跃升至 90.7\%，端到端最高提速 16.09$\times$。同时基于源码审计向上游提交了极简低显存修复 PR \texttt{QwenLM/Qwen3-VL\#2164}。
+
+\textbf{不足与后续工作}：当前 \texttt{llama.cpp} 统一请求对照覆盖 6 条图像/文档样本，多帧视频流及 Linux/WSL2 下 vLLM 服务吞吐对照留待后续补充；测试集规模（9 样本）后续可扩展至 DocVQA/RealWorldQA 更大子集以增强统计显著性。
+
+\section{AI 使用说明}
+
+本项目在基准测试脚本开发、图表自动化绘制与文档初稿整理中使用了 AI 编程助手（Antigravity），具体核验流程如下：
+\begin{enumerate}
+  \item \textbf{用途}：辅助编写核心仓库 \texttt{benchmarks/rtx4060\_vl\_opt/} 下的 CUDA Event 视觉编码 Profiler、\texttt{TTFTStreamer}、矩阵编排脚本、数据驱动绘图脚本及 11 项 \texttt{pytest} 单元测试。
+  \item \textbf{验证方式}：所有模块均在本机 RTX 4060 环境下通过 11/11 \texttt{pytest} 单元测试与全量真实硬件运行；所有报告数值与图表均由 \texttt{plot\_results.py} 直接解析落盘 JSON 自动生成，杜绝人工杜撰；向上游提交 PR \#2164 前通过 \texttt{gh pr list} 核验去重（主动规避重复 PR \#2119）并完成本地编译与加载显存实测。
+\end{enumerate}
+
+\end{document}
