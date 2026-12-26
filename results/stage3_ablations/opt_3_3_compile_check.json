@@ -1,0 +1,22 @@
+{
+  "eager_baseline": {
+    "status": "ok",
+    "tokens": 48,
+    "sec": 7.896,
+    "tps": 6.079
+  },
+  "aot_eager": {
+    "status": "ok",
+    "tokens": 48,
+    "sec": 10.064,
+    "tps": 4.77
+  },
+  "cudagraphs": {
+    "status": "failed",
+    "error": "RuntimeError: Error: accessing tensor output of CUDAGraphs that has been overwritten by a subsequent run. Stack trace: File \"D:\\26\\ana\\envs\\pytorch\\lib\\site-packages\\transformers\\utils\\generic.py\", line 1081, in wrapper\n    output = func(self, *args, **kwargs)\n  File \"D:\\26\\ana\\envs\\pytorch\\li"
+  },
+  "inductor": {
+    "status": "failed",
+    "error": "TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton\n\nSet TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you'"
+  }
+}

@@ -1,0 +1,744 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp_utc": "2026-12-26T12:40:13.629650+00:00",
+  "config": {
+    "run_name": "opt_3_4_llamacpp_q8_full",
+    "engine": "llama.cpp-cuda",
+    "llama_server": "D:\\26\\三上\\计组\\期末项目\\qwen3-inference-opt\\artifacts\\tools\\llama-b13543-cuda-12.4-x64\\llama-server.exe",
+    "model_gguf": "D:\\26\\三上\\计组\\期末项目\\project\\artifacts\\models\\Qwen3-VL-2B-Instruct-GGUF\\Qwen3VL-2B-Instruct-Q8_0.gguf",
+    "mmproj_gguf": "D:\\26\\三上\\计组\\期末项目\\project\\artifacts\\models\\Qwen3-VL-2B-Instruct-GGUF\\mmproj-Qwen3VL-2B-Instruct-F16.gguf",
+    "ngl": 99,
+    "ctx_size": 8192,
+    "flash_attn": "on",
+    "max_pixels": null,
+    "max_new_tokens": 128,
+    "warmup": 1,
+    "repeats": 3
+  },
+  "overall": {
+    "num_samples": 6,
+    "avg_prompt_eval_ms": 632.913,
+    "weighted_decode_tps": 102.914,
+    "weighted_tpot_ms": 9.717,
+    "avg_model_e2e_ms": 1102.103,
+    "max_nvml_used_peak_mb": 6033.51,
+    "quality_avg_score": 1.0,
+    "quality_pass_rate": 1.0
+  },
+  "samples": [
+    {
+      "id": "img_01_birds",
+      "category": "image_understanding",
+      "modality": "image",
+      "prompt_tokens": 2077,
+      "generated_tokens": 13,
+      "prompt_eval_ms_mean": 1163.202,
+      "decode_ms_mean": 123.898,
+      "tpot_ms_mean": 10.325,
+      "decode_tps_mean": 96.856,
+      "model_e2e_ms_mean": 1393.224,
+      "nvml_peak_mb": 6001.76,
+      "quality": {
+        "matched_groups": 4,
+        "total_groups": 4,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "2 birds, one black and one green, and bananas.",
+      "raw_runs": [
+        {
+          "preprocess_ms": 23.525,
+          "prompt_eval_ms": 1157.419,
+          "prompt_tokens": 2077,
+          "decode_ms": 123.442,
+          "generated_tokens": 13,
+          "tpot_ms": 10.287,
+          "decode_tps": 97.212,
+          "model_e2e_ms": 1392.244,
+          "sent_resolution": [
+            1920,
+            1080
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 5995.76,
+            "nvml_used_peak_mb": 6001.76,
+            "nvml_used_after_mb": 6001.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.29
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 24.825,
+          "prompt_eval_ms": 1151.492,
+          "prompt_tokens": 2077,
+          "decode_ms": 123.467,
+          "generated_tokens": 13,
+          "tpot_ms": 10.289,
+          "decode_tps": 97.192,
+          "model_e2e_ms": 1393.641,
+          "sent_resolution": [
+            1920,
+            1080
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6001.76,
+            "nvml_used_peak_mb": 6001.76,
+            "nvml_used_after_mb": 6001.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.55
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 23.38,
+          "prompt_eval_ms": 1180.694,
+          "prompt_tokens": 2077,
+          "decode_ms": 124.785,
+          "generated_tokens": 13,
+          "tpot_ms": 10.399,
+          "decode_tps": 96.165,
+          "model_e2e_ms": 1393.788,
+          "sent_resolution": [
+            1920,
+            1080
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6001.76,
+            "nvml_used_peak_mb": 6001.76,
+            "nvml_used_after_mb": 6001.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.55
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "img_02_food",
+      "category": "image_understanding",
+      "modality": "image",
+      "prompt_tokens": 294,
+      "generated_tokens": 12,
+      "prompt_eval_ms_mean": 118.66,
+      "decode_ms_mean": 104.993,
+      "tpot_ms_mean": 9.545,
+      "decode_tps_mean": 104.778,
+      "model_e2e_ms_mean": 283.776,
+      "nvml_peak_mb": 6001.76,
+      "quality": {
+        "matched_groups": 3,
+        "total_groups": 3,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "carrots and brussel sprouts, wooden spoon",
+      "raw_runs": [
+        {
+          "preprocess_ms": 5.927,
+          "prompt_eval_ms": 127.665,
+          "prompt_tokens": 294,
+          "decode_ms": 104.088,
+          "generated_tokens": 12,
+          "tpot_ms": 9.463,
+          "decode_tps": 105.68,
+          "model_e2e_ms": 354.463,
+          "sent_resolution": [
+            640,
+            428
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6001.76,
+            "nvml_used_peak_mb": 6001.76,
+            "nvml_used_after_mb": 6001.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.6
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 6.441,
+          "prompt_eval_ms": 116.634,
+          "prompt_tokens": 294,
+          "decode_ms": 104.555,
+          "generated_tokens": 12,
+          "tpot_ms": 9.505,
+          "decode_tps": 105.208,
+          "model_e2e_ms": 245.667,
+          "sent_resolution": [
+            640,
+            428
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6001.76,
+            "nvml_used_peak_mb": 6001.76,
+            "nvml_used_after_mb": 6001.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.61
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 10.044,
+          "prompt_eval_ms": 111.682,
+          "prompt_tokens": 294,
+          "decode_ms": 106.337,
+          "generated_tokens": 12,
+          "tpot_ms": 9.667,
+          "decode_tps": 103.445,
+          "model_e2e_ms": 251.198,
+          "sent_resolution": [
+            640,
+            428
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6001.76,
+            "nvml_used_peak_mb": 6001.76,
+            "nvml_used_after_mb": 6001.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.62
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "img_03_chart",
+      "category": "image_understanding",
+      "modality": "image",
+      "prompt_tokens": 120,
+      "generated_tokens": 5,
+      "prompt_eval_ms_mean": 61.64,
+      "decode_ms_mean": 39.637,
+      "tpot_ms_mean": 9.91,
+      "decode_tps_mean": 100.915,
+      "model_e2e_ms_mean": 125.359,
+      "nvml_peak_mb": 6003.76,
+      "quality": {
+        "matched_groups": 1,
+        "total_groups": 1,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "2014",
+      "raw_runs": [
+        {
+          "preprocess_ms": 2.169,
+          "prompt_eval_ms": 62.976,
+          "prompt_tokens": 120,
+          "decode_ms": 39.594,
+          "generated_tokens": 5,
+          "tpot_ms": 9.899,
+          "decode_tps": 101.025,
+          "model_e2e_ms": 141.851,
+          "sent_resolution": [
+            314,
+            281
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6001.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.69
+          },
+          "quality": {
+            "matched_groups": 1,
+            "total_groups": 1,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 1.99,
+          "prompt_eval_ms": 62.078,
+          "prompt_tokens": 120,
+          "decode_ms": 39.7,
+          "generated_tokens": 5,
+          "tpot_ms": 9.925,
+          "decode_tps": 100.756,
+          "model_e2e_ms": 118.522,
+          "sent_resolution": [
+            314,
+            281
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.7
+          },
+          "quality": {
+            "matched_groups": 1,
+            "total_groups": 1,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 1.975,
+          "prompt_eval_ms": 59.865,
+          "prompt_tokens": 120,
+          "decode_ms": 39.618,
+          "generated_tokens": 5,
+          "tpot_ms": 9.905,
+          "decode_tps": 100.964,
+          "model_e2e_ms": 115.703,
+          "sent_resolution": [
+            314,
+            281
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.7
+          },
+          "quality": {
+            "matched_groups": 1,
+            "total_groups": 1,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "doc_01_receipt",
+      "category": "document_ocr",
+      "modality": "image",
+      "prompt_tokens": 956,
+      "generated_tokens": 68,
+      "prompt_eval_ms_mean": 417.283,
+      "decode_ms_mean": 650.123,
+      "tpot_ms_mean": 9.704,
+      "decode_tps_mean": 103.059,
+      "model_e2e_ms_mean": 1126.856,
+      "nvml_peak_mb": 6003.76,
+      "quality": {
+        "matched_groups": 4,
+        "total_groups": 4,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "Based on the receipt provided, here is the extracted information:\n\n- **Item Name:** CINNAMON SUGAR\n- **Grand Total:** 17,000\n- **Cash Paid (IDR):** 20,000\n- **Change Due:** 3,000",
+      "raw_runs": [
+        {
+          "preprocess_ms": 10.68,
+          "prompt_eval_ms": 428.466,
+          "prompt_tokens": 956,
+          "decode_ms": 651.015,
+          "generated_tokens": 68,
+          "tpot_ms": 9.717,
+          "decode_tps": 102.916,
+          "model_e2e_ms": 1156.861,
+          "sent_resolution": [
+            800,
+            1180
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.7
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 10.34,
+          "prompt_eval_ms": 417.857,
+          "prompt_tokens": 956,
+          "decode_ms": 646.937,
+          "generated_tokens": 68,
+          "tpot_ms": 9.656,
+          "decode_tps": 103.565,
+          "model_e2e_ms": 1123.522,
+          "sent_resolution": [
+            800,
+            1180
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.71
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 10.098,
+          "prompt_eval_ms": 405.527,
+          "prompt_tokens": 956,
+          "decode_ms": 652.418,
+          "generated_tokens": 68,
+          "tpot_ms": 9.738,
+          "decode_tps": 102.695,
+          "model_e2e_ms": 1100.186,
+          "sent_resolution": [
+            800,
+            1180
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 663.72
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "doc_02_tech_report",
+      "category": "document_ocr",
+      "modality": "image",
+      "prompt_tokens": 1580,
+      "generated_tokens": 53,
+      "prompt_eval_ms_mean": 760.781,
+      "decode_ms_mean": 522.249,
+      "tpot_ms_mean": 10.043,
+      "decode_tps_mean": 99.57,
+      "model_e2e_ms_mean": 1407.368,
+      "nvml_peak_mb": 6003.76,
+      "quality": {
+        "matched_groups": 5,
+        "total_groups": 5,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "The title of the document is \"Qwen2.5 Technical Report\". The pre-training used 18 trillion tokens. The three token scales on the x-axis of Figure 1 are 3T, 7T, and 18T.",
+      "raw_runs": [
+        {
+          "preprocess_ms": 26.918,
+          "prompt_eval_ms": 806.323,
+          "prompt_tokens": 1580,
+          "decode_ms": 520.602,
+          "generated_tokens": 53,
+          "tpot_ms": 10.012,
+          "decode_tps": 99.884,
+          "model_e2e_ms": 1487.879,
+          "sent_resolution": [
+            1014,
+            1532
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 665.28
+          },
+          "quality": {
+            "matched_groups": 5,
+            "total_groups": 5,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 25.463,
+          "prompt_eval_ms": 728.642,
+          "prompt_tokens": 1580,
+          "decode_ms": 524.519,
+          "generated_tokens": 53,
+          "tpot_ms": 10.087,
+          "decode_tps": 99.138,
+          "model_e2e_ms": 1355.022,
+          "sent_resolution": [
+            1014,
+            1532
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 665.28
+          },
+          "quality": {
+            "matched_groups": 5,
+            "total_groups": 5,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 21.334,
+          "prompt_eval_ms": 747.379,
+          "prompt_tokens": 1580,
+          "decode_ms": 521.626,
+          "generated_tokens": 53,
+          "tpot_ms": 10.031,
+          "decode_tps": 99.688,
+          "model_e2e_ms": 1379.203,
+          "sent_resolution": [
+            1014,
+            1532
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6003.76,
+            "nvml_used_after_mb": 6003.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 665.29
+          },
+          "quality": {
+            "matched_groups": 5,
+            "total_groups": 5,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "doc_03_math_zh",
+      "category": "document_ocr",
+      "modality": "image",
+      "prompt_tokens": 2111,
+      "generated_tokens": 75,
+      "prompt_eval_ms_mean": 1275.914,
+      "decode_ms_mean": 755.109,
+      "tpot_ms_mean": 10.204,
+      "decode_tps_mean": 98.002,
+      "model_e2e_ms_mean": 2276.033,
+      "nvml_peak_mb": 6033.51,
+      "quality": {
+        "matched_groups": 3,
+        "total_groups": 3,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "根据您提供的文档图片，提取的信息如下：\n\n-   **期号**：2013年第4期\n-   **第21题求得的椭圆C方程**：$\\frac{x^2}{4} + y^2 = 1$\n-   **右下角标注的提供者姓名**：吴丽华",
+      "raw_runs": [
+        {
+          "preprocess_ms": 45.733,
+          "prompt_eval_ms": 1362.709,
+          "prompt_tokens": 2111,
+          "decode_ms": 760.285,
+          "generated_tokens": 75,
+          "tpot_ms": 10.274,
+          "decode_tps": 97.332,
+          "model_e2e_ms": 2450.442,
+          "sent_resolution": [
+            1920,
+            2640
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6003.76,
+            "nvml_used_peak_mb": 6009.76,
+            "nvml_used_after_mb": 6009.76,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 666.29
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 47.013,
+          "prompt_eval_ms": 1230.354,
+          "prompt_tokens": 2111,
+          "decode_ms": 750.368,
+          "generated_tokens": 75,
+          "tpot_ms": 10.14,
+          "decode_tps": 98.618,
+          "model_e2e_ms": 2199.232,
+          "sent_resolution": [
+            1920,
+            2640
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6009.76,
+            "nvml_used_peak_mb": 6032.57,
+            "nvml_used_after_mb": 6032.57,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 666.68
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        },
+        {
+          "preprocess_ms": 46.554,
+          "prompt_eval_ms": 1234.68,
+          "prompt_tokens": 2111,
+          "decode_ms": 754.674,
+          "generated_tokens": 75,
+          "tpot_ms": 10.198,
+          "decode_tps": 98.056,
+          "model_e2e_ms": 2178.424,
+          "sent_resolution": [
+            1920,
+            2640
+          ],
+          "memory": {
+            "torch_allocated_before_mb": 0.0,
+            "torch_allocated_peak_mb": 0.0,
+            "torch_reserved_peak_mb": 0.0,
+            "nvml_used_before_mb": 6032.57,
+            "nvml_used_peak_mb": 6033.51,
+            "nvml_used_after_mb": 6033.51,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 667.02
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+id,category,modality,visual_tokens,input_tokens,generated_tokens,preprocess_ms_mean,vision_ms_mean,llm_prefill_ms_mean,ttft_ms_mean,decode_ms_mean,model_e2e_ms_mean,total_e2e_ms_mean,tpot_ms_mean,decode_tps_mean,torch_alloc_peak_mb,torch_res_peak_mb,nvml_peak_mb,quality_score,quality_passed
+img_01_birds,image_understanding,image,2040,2077,36,151.877,863.744,331.387,1195.13,6134.937,7330.068,7481.944,175.284,5.705,4528.88,4582.0,6616.43,1.0,True
+img_02_food,image_understanding,image,260,294,12,26.729,151.879,198.216,350.094,1969.215,2319.31,2346.039,179.019,5.587,4131.92,4176.0,6210.93,1.0,True
+img_03_chart,image_understanding,image,90,120,5,17.861,96.185,183.708,279.894,701.759,981.653,999.514,175.44,5.707,4092.0,4110.0,6159.75,1.0,True
+doc_01_receipt,document_ocr,image,925,956,68,58.95,314.974,192.767,507.741,7569.392,8077.133,8136.084,112.976,10.027,4282.55,4310.0,6355.31,1.0,True
+doc_02_tech_report,document_ocr,image,1536,1580,55,149.67,649.235,261.361,910.596,7802.486,8713.082,8862.752,144.491,7.728,4417.58,4464.0,6456.01,1.0,True
+doc_03_math_zh,document_ocr,image,4920,4964,76,360.169,2867.876,900.693,3768.568,13128.235,16896.803,17256.973,175.043,5.713,5175.73,5310.0,7443.68,1.0,True

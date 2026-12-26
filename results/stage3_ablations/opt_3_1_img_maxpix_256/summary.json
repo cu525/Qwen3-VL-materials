@@ -1,0 +1,1507 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp_utc": "2026-12-26T10:54:44.774657+00:00",
+  "config": {
+    "run_name": "opt_3_1_img_maxpix_256",
+    "model_path": "D:\\26\\三上\\计组\\期末项目\\project\\artifacts\\models\\Qwen3-VL-2B-Instruct",
+    "manifest": "D:\\26\\三上\\计组\\期末项目\\project\\Qwen3-VL\\benchmarks\\rtx4060_vl_opt\\configs\\testset_manifest.json",
+    "device": "cuda",
+    "dtype": "bf16",
+    "quant": "none",
+    "attn_impl": "sdpa",
+    "sdpa_backend": "auto",
+    "torch_compile": "none",
+    "min_pixels": 65536,
+    "max_pixels": 262144,
+    "video_num_frames": 8,
+    "video_max_pixels": null,
+    "max_new_tokens": 128,
+    "ignore_eos": false,
+    "warmup": 1,
+    "repeats": 3
+  },
+  "testset_source": {
+    "repository": "https://github.com/QwenLM/Qwen3-VL",
+    "commit": "9658872",
+    "license": "Apache-2.0",
+    "notes": "All assets are bundled in the official QwenLM/Qwen3-VL repository under Apache-2.0, ensuring 100% offline reproducibility and zero link rot."
+  },
+  "environment": {
+    "os": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.10.21",
+    "python_executable": "D:\\26\\ana\\envs\\pytorch\\python.exe",
+    "cpu_model": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_cores_physical": 24,
+    "cpu_cores_logical": 32,
+    "ram_total_gb": 31.8,
+    "ram_available_gb": 14.32,
+    "repo_root": "D:\\26\\三上\\计组\\期末项目\\project\\Qwen3-VL",
+    "repo_commit": "95942d6",
+    "gpu": {
+      "cuda_available": true,
+      "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "compute_capability": [
+        8,
+        9
+      ],
+      "total_vram_mb": 8187.5,
+      "free_vram_mb": 7106.0,
+      "used_vram_mb": 1081.5,
+      "torch_cuda_version": "12.6",
+      "cudnn_version": 91002,
+      "bf16_supported": true,
+      "fp8_e4m3fn_dtype": true,
+      "sdpa_flash_enabled": true,
+      "sdpa_mem_efficient_enabled": true,
+      "sdpa_math_enabled": true,
+      "driver_version": "617.71",
+      "power_limit_w": 80.0,
+      "temperature_c": 45
+    },
+    "packages": {
+      "torch": "2.14.0+cu126",
+      "torchvision": "0.29.0+cu126",
+      "transformers": "5.20.2",
+      "accelerate": "1.15.0",
+      "huggingface_hub": "2.8.0",
+      "safetensors": "0.8.0",
+      "qwen_vl_utils": "installed",
+      "PIL": "12.3.0",
+      "av": "17.1.0",
+      "pynvml": "installed",
+      "bitsandbytes": "0.51.0",
+      "torchao": "0.18.0",
+      "flash_attn": null,
+      "triton": null,
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.9",
+      "pytest": "9.2.0",
+      "yaml": "6.0.3"
+    },
+    "model": {
+      "path": "D:\\26\\三上\\计组\\期末项目\\project\\artifacts\\models\\Qwen3-VL-2B-Instruct",
+      "ready": true,
+      "safetensors_files": [
+        "model.safetensors"
+      ],
+      "total_weights_mb": 4058.02,
+      "provenance": {
+        "repo_id": "Qwen/Qwen3-VL-2B-Instruct",
+        "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+        "license": "apache-2.0",
+        "local_dir": "D:\\26\\三上\\计组\\期末项目\\project\\artifacts\\models\\Qwen3-VL-2B-Instruct"
+      }
+    },
+    "testset": {
+      "manifest": "D:\\26\\三上\\计组\\期末项目\\project\\Qwen3-VL\\benchmarks\\rtx4060_vl_opt\\configs\\testset_manifest.json",
+      "ready": true,
+      "num_samples": 9,
+      "missing_samples": []
+    }
+  },
+  "model_load": {
+    "load_time_sec": 9.359,
+    "devices": [
+      "cuda:0"
+    ],
+    "all_on_cuda": true,
+    "param_dtypes": [
+      "torch.bfloat16"
+    ],
+    "total_params": 2127532032,
+    "vision_params": 406957056,
+    "llm_params": 1720574976,
+    "attn_implementation_resolved": "sdpa",
+    "quantization": {
+      "mode": "none"
+    },
+    "torch_allocated_after_load_mb": 4058.96,
+    "torch_reserved_after_load_mb": 4060.0
+  },
+  "overall": {
+    "num_samples": 6,
+    "avg_visual_tokens": 219.5,
+    "avg_input_tokens": 256.2,
+    "avg_generated_tokens": 43.5,
+    "avg_preprocess_ms": 91.517,
+    "avg_vision_encoder_ms": 193.863,
+    "avg_llm_prefill_ms": 209.437,
+    "avg_ttft_ms": 403.3,
+    "avg_decode_ms": 7520.855,
+    "avg_model_e2e_ms": 7924.154,
+    "avg_total_e2e_ms": 8015.672,
+    "avg_tpot_ms": 178.198,
+    "avg_decode_tps": 5.613,
+    "weighted_tpot_ms": 176.961,
+    "weighted_decode_tps": 5.651,
+    "max_torch_allocated_peak_mb": 4130.93,
+    "max_torch_reserved_peak_mb": 4198.0,
+    "max_nvml_used_peak_mb": 7121.86,
+    "quality_avg_score": 0.8778,
+    "quality_pass_rate": 0.6667
+  },
+  "by_category": {
+    "document_ocr": {
+      "num_samples": 3,
+      "avg_visual_tokens": 242.7,
+      "avg_input_tokens": 282.3,
+      "avg_generated_tokens": 72.3,
+      "avg_preprocess_ms": 129.01,
+      "avg_vision_encoder_ms": 243.221,
+      "avg_llm_prefill_ms": 214.44,
+      "avg_ttft_ms": 457.661,
+      "avg_decode_ms": 12585.628,
+      "avg_model_e2e_ms": 13043.29,
+      "avg_total_e2e_ms": 13172.299,
+      "avg_tpot_ms": 176.463,
+      "avg_decode_tps": 5.667,
+      "weighted_tpot_ms": 176.434,
+      "weighted_decode_tps": 5.668,
+      "max_torch_allocated_peak_mb": 4130.24,
+      "max_torch_reserved_peak_mb": 4198.0,
+      "max_nvml_used_peak_mb": 7121.86,
+      "quality_avg_score": 0.7556,
+      "quality_pass_rate": 0.3333
+    },
+    "image_understanding": {
+      "num_samples": 3,
+      "avg_visual_tokens": 196.3,
+      "avg_input_tokens": 230,
+      "avg_generated_tokens": 14.7,
+      "avg_preprocess_ms": 54.025,
+      "avg_vision_encoder_ms": 144.504,
+      "avg_llm_prefill_ms": 204.434,
+      "avg_ttft_ms": 348.938,
+      "avg_decode_ms": 2456.081,
+      "avg_model_e2e_ms": 2805.019,
+      "avg_total_e2e_ms": 2859.044,
+      "avg_tpot_ms": 179.934,
+      "avg_decode_tps": 5.559,
+      "weighted_tpot_ms": 179.713,
+      "weighted_decode_tps": 5.564,
+      "max_torch_allocated_peak_mb": 4130.93,
+      "max_torch_reserved_peak_mb": 4180.0,
+      "max_nvml_used_peak_mb": 7114.29,
+      "quality_avg_score": 1.0,
+      "quality_pass_rate": 1.0
+    }
+  },
+  "samples": [
+    {
+      "id": "img_01_birds",
+      "category": "image_understanding",
+      "modality": "image",
+      "relative_path": "cookbooks/assets/omni_recognition/sample-bird.jpg",
+      "sha256": "e9169d89acd7be670dd82ef894d6db4b7b53a04ae94c39f6044ea0b52762d253",
+      "input_tokens": 289,
+      "visual_tokens": 252,
+      "text_tokens": 37,
+      "generated_tokens": 27,
+      "decode_tokens": 26,
+      "vision_encoder_calls": 1,
+      "timing": {
+        "preprocess_ms": {
+          "mean": 109.748,
+          "std": 10.319
+        },
+        "vision_encoder_ms": {
+          "mean": 180.082,
+          "std": 19.288
+        },
+        "llm_prefill_ms": {
+          "mean": 200.381,
+          "std": 10.686
+        },
+        "ttft_ms": {
+          "mean": 380.464,
+          "std": 26.713
+        },
+        "decode_ms": {
+          "mean": 4647.318,
+          "std": 23.796
+        },
+        "model_e2e_ms": {
+          "mean": 5027.782,
+          "std": 50.067
+        },
+        "total_e2e_ms": {
+          "mean": 5137.53,
+          "std": 54.54
+        },
+        "tpot_ms": {
+          "mean": 178.743,
+          "std": 0.915
+        },
+        "decode_tps": {
+          "mean": 5.595,
+          "std": 0.029
+        },
+        "e2e_tps": {
+          "mean": 5.371,
+          "std": 0.054
+        }
+      },
+      "memory_peak": {
+        "torch_allocated_peak_mb": 4130.93,
+        "torch_reserved_peak_mb": 4180.0,
+        "nvml_used_peak_mb": 7114.29,
+        "process_rss_mb": 1866.92
+      },
+      "quality": {
+        "matched_groups": 4,
+        "total_groups": 4,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "There are two birds in the image. One is black and the other is green. The fruit hanging on the branch is bananas.",
+      "media_meta": {
+        "modality": "image",
+        "orig_width": 1920,
+        "orig_height": 1080,
+        "orig_pixels": 2073600
+      },
+      "raw_runs": [
+        {
+          "timing": {
+            "preprocess_ms": 105.137,
+            "vision_encoder_ms": 158.532,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 191.197,
+            "ttft_ms": 349.729,
+            "decode_ms": 4620.287,
+            "model_e2e_ms": 4970.016,
+            "total_e2e_ms": 5075.153,
+            "input_tokens": 289,
+            "visual_tokens": 252,
+            "text_tokens": 37,
+            "generated_tokens": 27,
+            "decode_tokens": 26,
+            "tpot_ms": 177.703,
+            "decode_tps": 5.627,
+            "e2e_tps": 5.433
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4130.93,
+            "torch_reserved_peak_mb": 4180.0,
+            "nvml_used_before_mb": 6993.42,
+            "nvml_used_peak_mb": 7114.29,
+            "nvml_used_after_mb": 7101.48,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1857.93
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1920,
+            "orig_height": 1080,
+            "orig_pixels": 2073600
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 27
+        },
+        {
+          "timing": {
+            "preprocess_ms": 121.568,
+            "vision_encoder_ms": 185.986,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 212.11,
+            "ttft_ms": 398.096,
+            "decode_ms": 4656.567,
+            "model_e2e_ms": 5054.663,
+            "total_e2e_ms": 5176.231,
+            "input_tokens": 289,
+            "visual_tokens": 252,
+            "text_tokens": 37,
+            "generated_tokens": 27,
+            "decode_tokens": 26,
+            "tpot_ms": 179.099,
+            "decode_tps": 5.584,
+            "e2e_tps": 5.342
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4130.13,
+            "torch_reserved_peak_mb": 4180.0,
+            "nvml_used_before_mb": 6997.48,
+            "nvml_used_peak_mb": 7071.92,
+            "nvml_used_after_mb": 6949.79,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1866.9
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1920,
+            "orig_height": 1080,
+            "orig_pixels": 2073600
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 27
+        },
+        {
+          "timing": {
+            "preprocess_ms": 102.538,
+            "vision_encoder_ms": 195.729,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 197.837,
+            "ttft_ms": 393.567,
+            "decode_ms": 4665.101,
+            "model_e2e_ms": 5058.667,
+            "total_e2e_ms": 5161.205,
+            "input_tokens": 289,
+            "visual_tokens": 252,
+            "text_tokens": 37,
+            "generated_tokens": 27,
+            "decode_tokens": 26,
+            "tpot_ms": 179.427,
+            "decode_tps": 5.573,
+            "e2e_tps": 5.337
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4130.13,
+            "torch_reserved_peak_mb": 4180.0,
+            "nvml_used_before_mb": 6895.73,
+            "nvml_used_peak_mb": 7036.17,
+            "nvml_used_after_mb": 6970.42,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1866.92
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1920,
+            "orig_height": 1080,
+            "orig_pixels": 2073600
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 27
+        }
+      ]
+    },
+    {
+      "id": "img_02_food",
+      "category": "image_understanding",
+      "modality": "image",
+      "relative_path": "qwen-vl-finetune/demo/images/COCO_train2014_000000580957.jpg",
+      "sha256": "fc1b835f2950a75471016c618b66344e17885278411bfcdb58be03135a300670",
+      "input_tokens": 281,
+      "visual_tokens": 247,
+      "text_tokens": 34,
+      "generated_tokens": 12,
+      "decode_tokens": 11,
+      "vision_encoder_calls": 1,
+      "timing": {
+        "preprocess_ms": {
+          "mean": 35.398,
+          "std": 1.769
+        },
+        "vision_encoder_ms": {
+          "mean": 149.352,
+          "std": 32.005
+        },
+        "llm_prefill_ms": {
+          "mean": 216.19,
+          "std": 18.068
+        },
+        "ttft_ms": {
+          "mean": 365.542,
+          "std": 45.566
+        },
+        "decode_ms": {
+          "mean": 2006.223,
+          "std": 39.006
+        },
+        "model_e2e_ms": {
+          "mean": 2371.765,
+          "std": 18.219
+        },
+        "total_e2e_ms": {
+          "mean": 2407.164,
+          "std": 16.49
+        },
+        "tpot_ms": {
+          "mean": 182.384,
+          "std": 3.546
+        },
+        "decode_tps": {
+          "mean": 5.484,
+          "std": 0.107
+        },
+        "e2e_tps": {
+          "mean": 5.06,
+          "std": 0.039
+        }
+      },
+      "memory_peak": {
+        "torch_allocated_peak_mb": 4128.71,
+        "torch_reserved_peak_mb": 4180.0,
+        "nvml_used_peak_mb": 6970.42,
+        "process_rss_mb": 1866.94
+      },
+      "quality": {
+        "matched_groups": 3,
+        "total_groups": 3,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "carrots and brussel sprouts, wooden spoon",
+      "media_meta": {
+        "modality": "image",
+        "orig_width": 640,
+        "orig_height": 428,
+        "orig_pixels": 273920
+      },
+      "raw_runs": [
+        {
+          "timing": {
+            "preprocess_ms": 34.944,
+            "vision_encoder_ms": 185.735,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 231.925,
+            "ttft_ms": 417.66,
+            "decode_ms": 1962.796,
+            "model_e2e_ms": 2380.456,
+            "total_e2e_ms": 2415.4,
+            "input_tokens": 281,
+            "visual_tokens": 247,
+            "text_tokens": 34,
+            "generated_tokens": 12,
+            "decode_tokens": 11,
+            "tpot_ms": 178.436,
+            "decode_tps": 5.604,
+            "e2e_tps": 5.041
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4128.71,
+            "torch_reserved_peak_mb": 4180.0,
+            "nvml_used_before_mb": 6866.42,
+            "nvml_used_peak_mb": 6970.42,
+            "nvml_used_after_mb": 6946.48,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1866.93
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 640,
+            "orig_height": 428,
+            "orig_pixels": 273920
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 12
+        },
+        {
+          "timing": {
+            "preprocess_ms": 33.9,
+            "vision_encoder_ms": 125.543,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 220.186,
+            "ttft_ms": 345.73,
+            "decode_ms": 2038.282,
+            "model_e2e_ms": 2384.012,
+            "total_e2e_ms": 2417.913,
+            "input_tokens": 281,
+            "visual_tokens": 247,
+            "text_tokens": 34,
+            "generated_tokens": 12,
+            "decode_tokens": 11,
+            "tpot_ms": 185.298,
+            "decode_tps": 5.397,
+            "e2e_tps": 5.034
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4128.71,
+            "torch_reserved_peak_mb": 4180.0,
+            "nvml_used_before_mb": 6842.48,
+            "nvml_used_peak_mb": 6946.48,
+            "nvml_used_after_mb": 6946.23,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1866.93
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 640,
+            "orig_height": 428,
+            "orig_pixels": 273920
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 12
+        },
+        {
+          "timing": {
+            "preprocess_ms": 37.35,
+            "vision_encoder_ms": 136.779,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 196.458,
+            "ttft_ms": 333.236,
+            "decode_ms": 2017.592,
+            "model_e2e_ms": 2350.828,
+            "total_e2e_ms": 2388.178,
+            "input_tokens": 281,
+            "visual_tokens": 247,
+            "text_tokens": 34,
+            "generated_tokens": 12,
+            "decode_tokens": 11,
+            "tpot_ms": 183.417,
+            "decode_tps": 5.452,
+            "e2e_tps": 5.105
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4128.71,
+            "torch_reserved_peak_mb": 4180.0,
+            "nvml_used_before_mb": 6842.23,
+            "nvml_used_peak_mb": 6951.23,
+            "nvml_used_after_mb": 6951.23,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1866.94
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 640,
+            "orig_height": 428,
+            "orig_pixels": 273920
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 3,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 12
+        }
+      ]
+    },
+    {
+      "id": "img_03_chart",
+      "category": "image_understanding",
+      "modality": "image",
+      "relative_path": "qwen-vl-finetune/demo/images/10149.png",
+      "sha256": "2833fc744dc919338dc5fab2ec326b8e0b09fef858060feb7707b26ce31a6305",
+      "input_tokens": 120,
+      "visual_tokens": 90,
+      "text_tokens": 30,
+      "generated_tokens": 5,
+      "decode_tokens": 4,
+      "vision_encoder_calls": 1,
+      "timing": {
+        "preprocess_ms": {
+          "mean": 16.929,
+          "std": 1.168
+        },
+        "vision_encoder_ms": {
+          "mean": 104.079,
+          "std": 8.062
+        },
+        "llm_prefill_ms": {
+          "mean": 196.73,
+          "std": 22.036
+        },
+        "ttft_ms": {
+          "mean": 300.809,
+          "std": 21.263
+        },
+        "decode_ms": {
+          "mean": 714.702,
+          "std": 1.281
+        },
+        "model_e2e_ms": {
+          "mean": 1015.51,
+          "std": 19.99
+        },
+        "total_e2e_ms": {
+          "mean": 1032.439,
+          "std": 18.824
+        },
+        "tpot_ms": {
+          "mean": 178.675,
+          "std": 0.32
+        },
+        "decode_tps": {
+          "mean": 5.597,
+          "std": 0.01
+        },
+        "e2e_tps": {
+          "mean": 4.925,
+          "std": 0.097
+        }
+      },
+      "memory_peak": {
+        "torch_allocated_peak_mb": 4093.55,
+        "torch_reserved_peak_mb": 4110.0,
+        "nvml_used_peak_mb": 6881.23,
+        "process_rss_mb": 1884.95
+      },
+      "quality": {
+        "matched_groups": 1,
+        "total_groups": 1,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "2014",
+      "media_meta": {
+        "modality": "image",
+        "orig_width": 314,
+        "orig_height": 281,
+        "orig_pixels": 88234
+      },
+      "raw_runs": [
+        {
+          "timing": {
+            "preprocess_ms": 15.676,
+            "vision_encoder_ms": 100.817,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 222.1,
+            "ttft_ms": 322.917,
+            "decode_ms": 713.445,
+            "model_e2e_ms": 1036.362,
+            "total_e2e_ms": 1052.037,
+            "input_tokens": 120,
+            "visual_tokens": 90,
+            "text_tokens": 30,
+            "generated_tokens": 5,
+            "decode_tokens": 4,
+            "tpot_ms": 178.361,
+            "decode_tps": 5.607,
+            "e2e_tps": 4.825
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4069.2,
+            "torch_allocated_peak_mb": 4093.55,
+            "torch_reserved_peak_mb": 4110.0,
+            "nvml_used_before_mb": 6847.23,
+            "nvml_used_peak_mb": 6881.23,
+            "nvml_used_after_mb": 6878.73,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1883.16
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 314,
+            "orig_height": 281,
+            "orig_pixels": 88234
+          },
+          "quality": {
+            "matched_groups": 1,
+            "total_groups": 1,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 5
+        },
+        {
+          "timing": {
+            "preprocess_ms": 17.124,
+            "vision_encoder_ms": 113.261,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 185.741,
+            "ttft_ms": 299.002,
+            "decode_ms": 714.656,
+            "model_e2e_ms": 1013.657,
+            "total_e2e_ms": 1030.781,
+            "input_tokens": 120,
+            "visual_tokens": 90,
+            "text_tokens": 30,
+            "generated_tokens": 5,
+            "decode_tokens": 4,
+            "tpot_ms": 178.664,
+            "decode_tps": 5.597,
+            "e2e_tps": 4.933
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4069.2,
+            "torch_allocated_peak_mb": 4093.55,
+            "torch_reserved_peak_mb": 4110.0,
+            "nvml_used_before_mb": 6844.73,
+            "nvml_used_peak_mb": 6878.73,
+            "nvml_used_after_mb": 6878.73,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1884.69
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 314,
+            "orig_height": 281,
+            "orig_pixels": 88234
+          },
+          "quality": {
+            "matched_groups": 1,
+            "total_groups": 1,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 5
+        },
+        {
+          "timing": {
+            "preprocess_ms": 17.987,
+            "vision_encoder_ms": 98.159,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 182.349,
+            "ttft_ms": 280.507,
+            "decode_ms": 716.005,
+            "model_e2e_ms": 996.512,
+            "total_e2e_ms": 1014.499,
+            "input_tokens": 120,
+            "visual_tokens": 90,
+            "text_tokens": 30,
+            "generated_tokens": 5,
+            "decode_tokens": 4,
+            "tpot_ms": 179.001,
+            "decode_tps": 5.587,
+            "e2e_tps": 5.018
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4069.2,
+            "torch_allocated_peak_mb": 4093.55,
+            "torch_reserved_peak_mb": 4110.0,
+            "nvml_used_before_mb": 6844.73,
+            "nvml_used_peak_mb": 6878.73,
+            "nvml_used_after_mb": 6876.79,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1884.95
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 314,
+            "orig_height": 281,
+            "orig_pixels": 88234
+          },
+          "quality": {
+            "matched_groups": 1,
+            "total_groups": 1,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 5
+        }
+      ]
+    },
+    {
+      "id": "doc_01_receipt",
+      "category": "document_ocr",
+      "modality": "image",
+      "relative_path": "cookbooks/assets/ocr/ocr_example2.jpg",
+      "sha256": "d4ea692727ba38ffedafe0107c026a639e4757cb6672087d0f7548eced7fa6ab",
+      "input_tokens": 278,
+      "visual_tokens": 247,
+      "text_tokens": 31,
+      "generated_tokens": 81,
+      "decode_tokens": 80,
+      "vision_encoder_calls": 1,
+      "timing": {
+        "preprocess_ms": {
+          "mean": 57.483,
+          "std": 5.611
+        },
+        "vision_encoder_ms": {
+          "mean": 210.502,
+          "std": 44.322
+        },
+        "llm_prefill_ms": {
+          "mean": 211.972,
+          "std": 6.084
+        },
+        "ttft_ms": {
+          "mean": 422.473,
+          "std": 50.012
+        },
+        "decode_ms": {
+          "mean": 14086.798,
+          "std": 143.875
+        },
+        "model_e2e_ms": {
+          "mean": 14509.271,
+          "std": 119.805
+        },
+        "total_e2e_ms": {
+          "mean": 14566.753,
+          "std": 125.283
+        },
+        "tpot_ms": {
+          "mean": 176.085,
+          "std": 1.799
+        },
+        "decode_tps": {
+          "mean": 5.679,
+          "std": 0.058
+        },
+        "e2e_tps": {
+          "mean": 5.583,
+          "std": 0.046
+        }
+      },
+      "memory_peak": {
+        "torch_allocated_peak_mb": 4128.28,
+        "torch_reserved_peak_mb": 4198.0,
+        "nvml_used_peak_mb": 7121.86,
+        "process_rss_mb": 1886.7
+      },
+      "quality": {
+        "matched_groups": 4,
+        "total_groups": 4,
+        "score": 1.0,
+        "passed": true,
+        "missing_groups": []
+      },
+      "output_text": "Based on the receipt provided, here is the extracted information:\n\n- **Item Name:** CINNAMON SUGAR\n- **Sub Total:** 17,000\n- **Grand Total:** 17,000\n- **Cash Paid (IDR):** 20,000\n- **Change Due:** 3,000",
+      "media_meta": {
+        "modality": "image",
+        "orig_width": 800,
+        "orig_height": 1180,
+        "orig_pixels": 944000
+      },
+      "raw_runs": [
+        {
+          "timing": {
+            "preprocess_ms": 63.85,
+            "vision_encoder_ms": 174.437,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 209.258,
+            "ttft_ms": 383.695,
+            "decode_ms": 14252.475,
+            "model_e2e_ms": 14636.17,
+            "total_e2e_ms": 14700.019,
+            "input_tokens": 278,
+            "visual_tokens": 247,
+            "text_tokens": 31,
+            "generated_tokens": 81,
+            "decode_tokens": 80,
+            "tpot_ms": 178.156,
+            "decode_tps": 5.613,
+            "e2e_tps": 5.534
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4128.28,
+            "torch_reserved_peak_mb": 4198.0,
+            "nvml_used_before_mb": 6842.79,
+            "nvml_used_peak_mb": 7069.98,
+            "nvml_used_after_mb": 7056.73,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1886.68
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 800,
+            "orig_height": 1180,
+            "orig_pixels": 944000
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 81
+        },
+        {
+          "timing": {
+            "preprocess_ms": 55.339,
+            "vision_encoder_ms": 259.982,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 218.94,
+            "ttft_ms": 478.922,
+            "decode_ms": 14014.604,
+            "model_e2e_ms": 14493.526,
+            "total_e2e_ms": 14548.864,
+            "input_tokens": 278,
+            "visual_tokens": 247,
+            "text_tokens": 31,
+            "generated_tokens": 81,
+            "decode_tokens": 80,
+            "tpot_ms": 175.183,
+            "decode_tps": 5.708,
+            "e2e_tps": 5.589
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4128.28,
+            "torch_reserved_peak_mb": 4196.0,
+            "nvml_used_before_mb": 6934.73,
+            "nvml_used_peak_mb": 7121.86,
+            "nvml_used_after_mb": 6982.92,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1886.7
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 800,
+            "orig_height": 1180,
+            "orig_pixels": 944000
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 81
+        },
+        {
+          "timing": {
+            "preprocess_ms": 53.26,
+            "vision_encoder_ms": 197.086,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 207.717,
+            "ttft_ms": 404.803,
+            "decode_ms": 13993.314,
+            "model_e2e_ms": 14398.117,
+            "total_e2e_ms": 14451.377,
+            "input_tokens": 278,
+            "visual_tokens": 247,
+            "text_tokens": 31,
+            "generated_tokens": 81,
+            "decode_tokens": 80,
+            "tpot_ms": 174.916,
+            "decode_tps": 5.717,
+            "e2e_tps": 5.626
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4128.28,
+            "torch_reserved_peak_mb": 4196.0,
+            "nvml_used_before_mb": 6862.92,
+            "nvml_used_peak_mb": 7078.14,
+            "nvml_used_after_mb": 6984.07,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1886.7
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 800,
+            "orig_height": 1180,
+            "orig_pixels": 944000
+          },
+          "quality": {
+            "matched_groups": 4,
+            "total_groups": 4,
+            "score": 1.0,
+            "passed": true,
+            "missing_groups": []
+          },
+          "streamer_steps": 81
+        }
+      ]
+    },
+    {
+      "id": "doc_02_tech_report",
+      "category": "document_ocr",
+      "modality": "image",
+      "relative_path": "cookbooks/assets/document_parsing/docparsing_example6.png",
+      "sha256": "8166d1df34d070ab1378bdb34fecadfc4b08e46f2d80af2f4e8b1c5f98ae9dd4",
+      "input_tokens": 291,
+      "visual_tokens": 247,
+      "text_tokens": 44,
+      "generated_tokens": 60,
+      "decode_tokens": 59,
+      "vision_encoder_calls": 1,
+      "timing": {
+        "preprocess_ms": {
+          "mean": 104.484,
+          "std": 5.954
+        },
+        "vision_encoder_ms": {
+          "mean": 272.9,
+          "std": 22.444
+        },
+        "llm_prefill_ms": {
+          "mean": 224.951,
+          "std": 14.633
+        },
+        "ttft_ms": {
+          "mean": 497.85,
+          "std": 28.155
+        },
+        "decode_ms": {
+          "mean": 10427.243,
+          "std": 212.776
+        },
+        "model_e2e_ms": {
+          "mean": 10925.094,
+          "std": 239.656
+        },
+        "total_e2e_ms": {
+          "mean": 11029.578,
+          "std": 245.381
+        },
+        "tpot_ms": {
+          "mean": 176.733,
+          "std": 3.606
+        },
+        "decode_tps": {
+          "mean": 5.66,
+          "std": 0.114
+        },
+        "e2e_tps": {
+          "mean": 5.494,
+          "std": 0.119
+        }
+      },
+      "memory_peak": {
+        "torch_allocated_peak_mb": 4130.24,
+        "torch_reserved_peak_mb": 4198.0,
+        "nvml_used_peak_mb": 7044.7,
+        "process_rss_mb": 1886.76
+      },
+      "quality": {
+        "matched_groups": 3,
+        "total_groups": 5,
+        "score": 0.6,
+        "passed": false,
+        "missing_groups": [
+          [
+            "3t"
+          ],
+          [
+            "7t"
+          ]
+        ]
+      },
+      "output_text": "The title of the document is \"Qwen2.5 Technical Report\". The document states that 18 trillion tokens were used for pre-training. The three token scales on the x-axis of Figure 1 are 0.5B, 1B, and 10B.",
+      "media_meta": {
+        "modality": "image",
+        "orig_width": 1014,
+        "orig_height": 1532,
+        "orig_pixels": 1553448
+      },
+      "raw_runs": [
+        {
+          "timing": {
+            "preprocess_ms": 104.256,
+            "vision_encoder_ms": 258.849,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 238.013,
+            "ttft_ms": 496.861,
+            "decode_ms": 10342.608,
+            "model_e2e_ms": 10839.47,
+            "total_e2e_ms": 10943.726,
+            "input_tokens": 291,
+            "visual_tokens": 247,
+            "text_tokens": 44,
+            "generated_tokens": 60,
+            "decode_tokens": 59,
+            "tpot_ms": 175.298,
+            "decode_tps": 5.705,
+            "e2e_tps": 5.535
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4130.24,
+            "torch_reserved_peak_mb": 4198.0,
+            "nvml_used_before_mb": 6864.07,
+            "nvml_used_peak_mb": 6978.32,
+            "nvml_used_after_mb": 6978.32,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1886.71
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1014,
+            "orig_height": 1532,
+            "orig_pixels": 1553448
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 5,
+            "score": 0.6,
+            "passed": false,
+            "missing_groups": [
+              [
+                "3t"
+              ],
+              [
+                "7t"
+              ]
+            ]
+          },
+          "streamer_steps": 60
+        },
+        {
+          "timing": {
+            "preprocess_ms": 98.648,
+            "vision_encoder_ms": 261.067,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 209.137,
+            "ttft_ms": 470.203,
+            "decode_ms": 10269.807,
+            "model_e2e_ms": 10740.01,
+            "total_e2e_ms": 10838.658,
+            "input_tokens": 291,
+            "visual_tokens": 247,
+            "text_tokens": 44,
+            "generated_tokens": 60,
+            "decode_tokens": 59,
+            "tpot_ms": 174.065,
+            "decode_tps": 5.745,
+            "e2e_tps": 5.587
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4130.24,
+            "torch_reserved_peak_mb": 4198.0,
+            "nvml_used_before_mb": 6856.32,
+            "nvml_used_peak_mb": 7033.01,
+            "nvml_used_after_mb": 7017.89,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1886.76
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1014,
+            "orig_height": 1532,
+            "orig_pixels": 1553448
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 5,
+            "score": 0.6,
+            "passed": false,
+            "missing_groups": [
+              [
+                "3t"
+              ],
+              [
+                "7t"
+              ]
+            ]
+          },
+          "streamer_steps": 60
+        },
+        {
+          "timing": {
+            "preprocess_ms": 110.549,
+            "vision_encoder_ms": 298.785,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 227.702,
+            "ttft_ms": 526.487,
+            "decode_ms": 10669.314,
+            "model_e2e_ms": 11195.801,
+            "total_e2e_ms": 11306.35,
+            "input_tokens": 291,
+            "visual_tokens": 247,
+            "text_tokens": 44,
+            "generated_tokens": 60,
+            "decode_tokens": 59,
+            "tpot_ms": 180.836,
+            "decode_tps": 5.53,
+            "e2e_tps": 5.359
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4130.24,
+            "torch_reserved_peak_mb": 4196.0,
+            "nvml_used_before_mb": 6895.89,
+            "nvml_used_peak_mb": 7044.7,
+            "nvml_used_after_mb": 6983.39,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1886.76
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1014,
+            "orig_height": 1532,
+            "orig_pixels": 1553448
+          },
+          "quality": {
+            "matched_groups": 3,
+            "total_groups": 5,
+            "score": 0.6,
+            "passed": false,
+            "missing_groups": [
+              [
+                "3t"
+              ],
+              [
+                "7t"
+              ]
+            ]
+          },
+          "streamer_steps": 60
+        }
+      ]
+    },
+    {
+      "id": "doc_03_math_zh",
+      "category": "document_ocr",
+      "modality": "image",
+      "relative_path": "cookbooks/assets/document_parsing/docparsing_example2.jpg",
+      "sha256": "f60221f9acee04a7f8cb53dd350744054f46ab7e5e44d0fa053512146526c16b",
+      "input_tokens": 278,
+      "visual_tokens": 234,
+      "text_tokens": 44,
+      "generated_tokens": 76,
+      "decode_tokens": 75,
+      "vision_encoder_calls": 1,
+      "timing": {
+        "preprocess_ms": {
+          "mean": 225.063,
+          "std": 24.364
+        },
+        "vision_encoder_ms": {
+          "mean": 246.262,
+          "std": 13.688
+        },
+        "llm_prefill_ms": {
+          "mean": 206.398,
+          "std": 4.354
+        },
+        "ttft_ms": {
+          "mean": 452.661,
+          "std": 10.958
+        },
+        "decode_ms": {
+          "mean": 13242.843,
+          "std": 60.464
+        },
+        "model_e2e_ms": {
+          "mean": 13695.504,
+          "std": 49.528
+        },
+        "total_e2e_ms": {
+          "mean": 13920.567,
+          "std": 57.442
+        },
+        "tpot_ms": {
+          "mean": 176.571,
+          "std": 0.806
+        },
+        "decode_tps": {
+          "mean": 5.663,
+          "std": 0.026
+        },
+        "e2e_tps": {
+          "mean": 5.549,
+          "std": 0.02
+        }
+      },
+      "memory_peak": {
+        "torch_allocated_peak_mb": 4127.99,
+        "torch_reserved_peak_mb": 4196.0,
+        "nvml_used_peak_mb": 7074.71,
+        "process_rss_mb": 1885.68
+      },
+      "quality": {
+        "matched_groups": 2,
+        "total_groups": 3,
+        "score": 0.6667,
+        "passed": false,
+        "missing_groups": [
+          [
+            "吴丽华"
+          ]
+        ]
+      },
+      "output_text": "根据您提供的文档图片，以下是提取的信息：\n\n- **期号**：2013年第4期\n- **第21题求得的椭圆C方程**：$\\frac{x^2}{4} + y^2 = 1$\n- **右下角标注的提供者姓名**：（文革）王 伟",
+      "media_meta": {
+        "modality": "image",
+        "orig_width": 1920,
+        "orig_height": 2640,
+        "orig_pixels": 5068800
+      },
+      "raw_runs": [
+        {
+          "timing": {
+            "preprocess_ms": 231.219,
+            "vision_encoder_ms": 259.859,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 205.038,
+            "ttft_ms": 464.897,
+            "decode_ms": 13176.422,
+            "model_e2e_ms": 13641.319,
+            "total_e2e_ms": 13872.538,
+            "input_tokens": 278,
+            "visual_tokens": 234,
+            "text_tokens": 44,
+            "generated_tokens": 76,
+            "decode_tokens": 75,
+            "tpot_ms": 175.686,
+            "decode_tps": 5.692,
+            "e2e_tps": 5.571
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4127.99,
+            "torch_reserved_peak_mb": 4196.0,
+            "nvml_used_before_mb": 6864.14,
+            "nvml_used_peak_mb": 7071.01,
+            "nvml_used_after_mb": 6968.01,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1877.37
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1920,
+            "orig_height": 2640,
+            "orig_pixels": 5068800
+          },
+          "quality": {
+            "matched_groups": 2,
+            "total_groups": 3,
+            "score": 0.6667,
+            "passed": false,
+            "missing_groups": [
+              [
+                "吴丽华"
+              ]
+            ]
+          },
+          "streamer_steps": 76
+        },
+        {
+          "timing": {
+            "preprocess_ms": 245.759,
+            "vision_encoder_ms": 232.484,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 211.27,
+            "ttft_ms": 443.754,
+            "decode_ms": 13294.684,
+            "model_e2e_ms": 13738.439,
+            "total_e2e_ms": 13984.198,
+            "input_tokens": 278,
+            "visual_tokens": 234,
+            "text_tokens": 44,
+            "generated_tokens": 76,
+            "decode_tokens": 75,
+            "tpot_ms": 177.262,
+            "decode_tps": 5.641,
+            "e2e_tps": 5.532
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4127.99,
+            "torch_reserved_peak_mb": 4196.0,
+            "nvml_used_before_mb": 6848.01,
+            "nvml_used_peak_mb": 6982.32,
+            "nvml_used_after_mb": 6982.32,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1885.68
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1920,
+            "orig_height": 2640,
+            "orig_pixels": 5068800
+          },
+          "quality": {
+            "matched_groups": 2,
+            "total_groups": 3,
+            "score": 0.6667,
+            "passed": false,
+            "missing_groups": [
+              [
+                "吴丽华"
+              ]
+            ]
+          },
+          "streamer_steps": 76
+        },
+        {
+          "timing": {
+            "preprocess_ms": 198.212,
+            "vision_encoder_ms": 246.444,
+            "vision_encoder_calls": 1,
+            "llm_prefill_ms": 202.887,
+            "ttft_ms": 449.331,
+            "decode_ms": 13257.422,
+            "model_e2e_ms": 13706.753,
+            "total_e2e_ms": 13904.966,
+            "input_tokens": 278,
+            "visual_tokens": 234,
+            "text_tokens": 44,
+            "generated_tokens": 76,
+            "decode_tokens": 75,
+            "tpot_ms": 176.766,
+            "decode_tps": 5.657,
+            "e2e_tps": 5.545
+          },
+          "memory": {
+            "torch_allocated_before_mb": 4073.0,
+            "torch_allocated_peak_mb": 4127.99,
+            "torch_reserved_peak_mb": 4196.0,
+            "nvml_used_before_mb": 6864.64,
+            "nvml_used_peak_mb": 7074.71,
+            "nvml_used_after_mb": 6998.4,
+            "nvml_total_mb": 8188.0,
+            "nvml_sampling_interval_ms": 20.0,
+            "process_rss_mb": 1885.67
+          },
+          "media_meta": {
+            "modality": "image",
+            "orig_width": 1920,
+            "orig_height": 2640,
+            "orig_pixels": 5068800
+          },
+          "quality": {
+            "matched_groups": 2,
+            "total_groups": 3,
+            "score": 0.6667,
+            "passed": false,
+            "missing_groups": [
+              [
+                "吴丽华"
+              ]
+            ]
+          },
+          "streamer_steps": 76
+        }
+      ]
+    }
+  ]
+}

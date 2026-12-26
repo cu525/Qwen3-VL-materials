@@ -1,0 +1,10 @@
+id,category,modality,visual_tokens,input_tokens,generated_tokens,preprocess_ms_mean,vision_ms_mean,llm_prefill_ms_mean,ttft_ms_mean,decode_ms_mean,model_e2e_ms_mean,total_e2e_ms_mean,tpot_ms_mean,decode_tps_mean,torch_alloc_peak_mb,torch_res_peak_mb,nvml_peak_mb,quality_score,quality_passed
+img_01_birds,image_understanding,image,2040,2077,31,144.372,857.969,356.478,1214.447,6187.86,7402.307,7546.679,206.262,4.848,1977.92,2082.0,5020.24,1.0,True
+img_02_food,image_understanding,image,260,294,12,28.337,201.932,312.145,514.077,2323.941,2838.018,2866.354,211.267,4.735,1601.94,1656.0,4561.24,1.0,True
+img_03_chart,image_understanding,image,90,120,5,16.137,152.505,282.04,434.546,821.014,1255.56,1271.697,205.254,4.88,1543.74,1588.0,4492.61,1.0,True
+doc_01_receipt,document_ocr,image,925,956,51,69.401,446.578,287.796,734.374,10193.06,10927.434,10996.835,203.862,4.906,1740.6,1792.0,4670.61,1.0,True
+doc_02_tech_report,document_ocr,image,1536,1580,53,79.609,510.368,271.588,781.956,6157.807,6939.763,7019.372,118.419,13.563,1871.83,1946.0,4914.1,1.0,True
+doc_03_math_zh,document_ocr,image,4920,4964,68,361.632,2820.67,912.7,3733.371,13778.799,17512.17,17873.802,205.654,4.863,2621.82,2782.0,5760.16,1.0,True
+vid_01_carwash,short_video,video,520,591,19,9469.279,399.15,309.129,708.279,3771.45,4479.729,13949.008,209.525,4.773,1665.2,1692.0,4541.08,1.0,True
+vid_02_lake,short_video,video,540,605,3,7760.336,421.818,305.052,726.87,435.98,1162.85,8923.186,217.99,4.594,1667.09,1692.0,4559.83,1.0,True
+vid_03_polevault,short_video,video,540,603,3,6938.869,452.868,303.339,756.207,393.32,1149.527,8088.396,196.66,5.16,1667.06,1692.0,4536.77,1.0,True

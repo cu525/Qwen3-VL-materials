@@ -1,0 +1,68 @@
+{
+  "run_name": "opt_3_3_attn_eager_full",
+  "description": "Unfused Eager Attention at native unclipped resolution on RTX 4060 (8GB VRAM), demonstrating O(N^2) attention matrix memory explosion in Qwen3-VL's 24-layer ViT.",
+  "dtype": "bf16",
+  "attn_impl": "eager",
+  "samples_before_oom": [
+    {
+      "id": "img_01_birds",
+      "merged_visual_tokens": 2040,
+      "pre_merge_vit_patches": 8160,
+      "vision_encoder_ms": 63228.0,
+      "ttft_ms": 63869.3,
+      "decode_tps": 5.053,
+      "model_e2e_ms": 66244.3,
+      "torch_allocated_peak_mb": 14471.9,
+      "note": "Exceeded 8GB dedicated VRAM and spilled into Windows WDDM Shared GPU Memory over PCIe (73.9x slower Vision Encoder than SDPA 855.3ms)"
+    },
+    {
+      "id": "img_02_food",
+      "merged_visual_tokens": 260,
+      "pre_merge_vit_patches": 1040,
+      "vision_encoder_ms": 225.6,
+      "ttft_ms": 451.9,
+      "decode_tps": 5.086,
+      "model_e2e_ms": 2614.7,
+      "torch_allocated_peak_mb": 4265.6
+    },
+    {
+      "id": "img_03_chart",
+      "merged_visual_tokens": 90,
+      "pre_merge_vit_patches": 360,
+      "vision_encoder_ms": 111.7,
+      "ttft_ms": 336.6,
+      "decode_tps": 5.349,
+      "model_e2e_ms": 1084.9,
+      "torch_allocated_peak_mb": 4097.6
+    },
+    {
+      "id": "doc_01_receipt",
+      "merged_visual_tokens": 925,
+      "pre_merge_vit_patches": 3700,
+      "vision_encoder_ms": 1129.8,
+      "ttft_ms": 1370.1,
+      "decode_tps": 5.181,
+      "model_e2e_ms": 14302.8,
+      "torch_allocated_peak_mb": 6268.5
+    },
+    {
+      "id": "doc_02_tech_report",
+      "merged_visual_tokens": 1536,
+      "pre_merge_vit_patches": 6144,
+      "vision_encoder_ms": 22965.4,
+      "ttft_ms": 23381.9,
+      "decode_tps": 5.153,
+      "model_e2e_ms": 33860.7,
+      "torch_allocated_peak_mb": 10011.5,
+      "note": "33.1x slower Vision Encoder than SDPA (693.9ms) due to WDDM PCIe paging"
+    }
+  ],
+  "oom_sample": {
+    "id": "doc_03_math_zh",
+    "merged_visual_tokens": 4920,
+    "pre_merge_vit_patches": 19680,
+    "error": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 11.54 GiB at eager_attention_forward (torch.matmul(query, key_states.transpose(2, 3)))",
+    "theoretical_qk_matrix_gib": 11.54,
+    "formula": "16 heads * 19680 * 19680 * 2 bytes (BF16) = 12,394,168,320 bytes = 11.543 GiB"
+  }
+}

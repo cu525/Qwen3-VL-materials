@@ -1,0 +1,7 @@
+id,category,prompt_tokens,generated_tokens,prompt_eval_ms_mean,decode_ms_mean,tpot_ms_mean,decode_tps_mean,model_e2e_ms_mean,nvml_peak_mb,quality_score,quality_passed
+img_01_birds,image_understanding,2077,13,1172.05,89.907,7.492,133.482,1361.876,5312.95,1.0,True
+img_02_food,image_understanding,294,12,118.436,71.889,6.535,153.11,238.071,5312.95,1.0,True
+img_03_chart,image_understanding,120,5,56.101,26.56,6.64,150.613,110.521,5312.95,1.0,True
+doc_01_receipt,document_ocr,956,71,425.543,473.64,6.766,147.794,954.655,5312.95,1.0,True
+doc_02_tech_report,document_ocr,1580,53,770.683,372.998,7.173,139.411,1277.727,5312.95,1.0,True
+doc_03_math_zh,document_ocr,2111,86,1281.066,623.675,7.337,136.289,2158.62,5318.95,1.0,True

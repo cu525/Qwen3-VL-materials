@@ -1,0 +1,4 @@
+id,category,modality,visual_tokens,input_tokens,generated_tokens,preprocess_ms_mean,vision_ms_mean,llm_prefill_ms_mean,ttft_ms_mean,decode_ms_mean,model_e2e_ms_mean,total_e2e_ms_mean,tpot_ms_mean,decode_tps_mean,torch_alloc_peak_mb,torch_res_peak_mb,nvml_peak_mb,quality_score,quality_passed
+vid_01_carwash,short_video,video,260,312,28,10286.795,313.485,203.516,517.001,4792.697,5309.698,15596.493,177.507,5.635,4134.42,4178.0,7074.96,1.0,True
+vid_02_lake,short_video,video,270,317,3,8351.631,283.372,220.762,504.135,341.348,845.483,9197.114,170.674,5.877,4136.76,4176.0,7076.76,1.0,True
+vid_03_polevault,short_video,video,270,315,3,7606.617,355.745,217.269,573.014,360.289,933.303,8539.919,180.144,5.554,4136.51,4178.0,7009.45,1.0,True

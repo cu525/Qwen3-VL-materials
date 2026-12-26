@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp_utc": "2026-12-26T12:26:05.267848+00:00",
+  "config": {
+    "run_name": "opt_3_4_batch_bf16_p512",
+    "model_path": "D:\\26\\三上\\计组\\期末项目\\project\\artifacts\\models\\Qwen3-VL-2B-Instruct",
+    "dtype": "bf16",
+    "quant": "none",
+    "attn_impl": "sdpa",
+    "min_pixels": 65536,
+    "max_pixels": 524288,
+    "max_new_tokens": 64,
+    "ignore_eos": true,
+    "warmup": 1,
+    "repeats": 3,
+    "sample_ids": [
+      "img_01_birds",
+      "img_02_food",
+      "doc_01_receipt",
+      "doc_02_tech_report"
+    ]
+  },
+  "results": [
+    {
+      "batch_size": 1,
+      "num_requests": 4,
+      "total_e2e_ms_mean": 45060.6,
+      "total_vis_ms_mean": 1256.8,
+      "avg_ttft_ms_mean": 515.68,
+      "agg_valid_decode_tps_mean": 4.07,
+      "agg_step_decode_tps_mean": 5.861,
+      "agg_e2e_tps_mean": 3.973,
+      "peak_alloc_mb": 4185.96,
+      "peak_res_mb": 4200.0,
+      "nvml_peak_mb": 6121.95,
+      "quality_avg_score": 0.7375,
+      "raw_reps": [
+        {
+          "total_e2e_ms": 44859.068,
+          "total_vis_ms": 1174.726,
+          "avg_ttft_ms": 499.233,
+          "total_decode_ms": 42862.136,
+          "agg_valid_decode_tps": 4.082857653197685,
+          "agg_step_decode_tps": 5.8793150206046665,
+          "agg_e2e_tps": 3.9902746084693512,
+          "peak_alloc_mb": 4185.96,
+          "peak_res_mb": 4200.0,
+          "nvml_peak_mb": 6121.95,
+          "quality_avg_score": 0.7375
+        },
+        {
+          "total_e2e_ms": 44874.691,
+          "total_vis_ms": 1254.133,
+          "avg_ttft_ms": 510.7575,
+          "total_decode_ms": 42831.661,
+          "agg_valid_decode_tps": 4.085762632460133,
+          "agg_step_decode_tps": 5.883498190742592,
+          "agg_e2e_tps": 3.988885405361343,
+          "peak_alloc_mb": 4185.96,
+          "peak_res_mb": 4200.0,
+          "nvml_peak_mb": 6024.45,
+          "quality_avg_score": 0.7375
+        },
+        {
+          "total_e2e_ms": 45448.037000000004,
+          "total_vis_ms": 1341.5510000000002,
+          "avg_ttft_ms": 537.04525,
+          "total_decode_ms": 43299.856,
+          "agg_valid_decode_tps": 4.041583879632302,
+          "agg_step_decode_tps": 5.819880786670515,
+          "agg_e2e_tps": 3.9385639472173457,
+          "peak_alloc_mb": 4185.96,
+          "peak_res_mb": 4200.0,
+          "nvml_peak_mb": 6012.33,
+          "quality_avg_score": 0.7375
+        }
+      ]
+    },
+    {
+      "batch_size": 2,
+      "num_requests": 4,
+      "total_e2e_ms_mean": 25628.29,
+      "total_vis_ms_mean": 852.85,
+      "avg_ttft_ms_mean": 654.14,
+      "agg_valid_decode_tps_mean": 7.196,
+      "agg_step_decode_tps_mean": 10.362,
+      "agg_e2e_tps_mean": 6.985,
+      "peak_alloc_mb": 4301.14,
+      "peak_res_mb": 4344.0,
+      "nvml_peak_mb": 6115.89,
+      "quality_avg_score": 0.7375,
+      "raw_reps": [
+        {
+          "total_e2e_ms": 25497.083,
+          "total_vis_ms": 859.908,
+          "avg_ttft_ms": 649.6635,
+          "total_decode_ms": 24197.756,
+          "agg_valid_decode_tps": 7.2320755693213865,
+          "agg_step_decode_tps": 10.414188819822796,
+          "agg_e2e_tps": 7.0204109230848095,
+          "peak_alloc_mb": 4301.14,
+          "peak_res_mb": 4340.0,
+          "nvml_peak_mb": 6114.14,
+          "quality_avg_score": 0.7375
+        },
+        {
+          "total_e2e_ms": 25756.648,
+          "total_vis_ms": 802.321,
+          "avg_ttft_ms": 629.5360000000001,
+          "total_decode_ms": 24497.576,
+          "agg_valid_decode_tps": 7.143563918324,
+          "agg_step_decode_tps": 10.28673204238656,
+          "agg_e2e_tps": 6.949662083358051,
+          "peak_alloc_mb": 4301.14,
+          "peak_res_mb": 4344.0,
+          "nvml_peak_mb": 6115.89,
+          "quality_avg_score": 0.7375
+        },
+        {
+          "total_e2e_ms": 25631.146,
+          "total_vis_ms": 896.316,
+          "avg_ttft_ms": 683.2275,
+          "total_decode_ms": 24264.690000000002,
+          "agg_valid_decode_tps": 7.212125932785458,
+          "agg_step_decode_tps": 10.38546134321106,
+          "agg_e2e_tps": 6.983690857989728,
+          "peak_alloc_mb": 4301.14,
+          "peak_res_mb": 4344.0,
+          "nvml_peak_mb": 5989.27,
+          "quality_avg_score": 0.7375
+        }
+      ]
+    },
+    {
+      "batch_size": 4,
+      "num_requests": 4,
+      "total_e2e_ms_mean": 13132.54,
+      "total_vis_ms_mean": 603.76,
+      "avg_ttft_ms_mean": 947.46,
+      "agg_valid_decode_tps_mean": 14.363,
+      "agg_step_decode_tps_mean": 20.682,
+      "agg_e2e_tps_mean": 13.631,
+      "peak_alloc_mb": 4517.96,
+      "peak_res_mb": 4566.0,
+      "nvml_peak_mb": 6310.11,
+      "quality_avg_score": 0.7375,
+      "raw_reps": [
+        {
+          "total_e2e_ms": 13034.771,
+          "total_vis_ms": 634.256,
+          "avg_ttft_ms": 975.989,
+          "total_decode_ms": 12058.782,
+          "agg_valid_decode_tps": 14.512245100707519,
+          "agg_step_decode_tps": 20.897632945018827,
+          "agg_e2e_tps": 13.732500555629246,
+          "peak_alloc_mb": 4517.96,
+          "peak_res_mb": 4566.0,
+          "nvml_peak_mb": 6211.27,
+          "quality_avg_score": 0.7375
+        },
+        {
+          "total_e2e_ms": 13173.869,
+          "total_vis_ms": 628.341,
+          "avg_ttft_ms": 973.99,
+          "total_decode_ms": 12199.879,
+          "agg_valid_decode_tps": 14.344404563356735,
+          "agg_step_decode_tps": 20.655942571233698,
+          "agg_e2e_tps": 13.587504172084905,
+          "peak_alloc_mb": 4517.96,
+          "peak_res_mb": 4566.0,
+          "nvml_peak_mb": 6211.27,
+          "quality_avg_score": 0.7375
+        },
+        {
+          "total_e2e_ms": 13188.985,
+          "total_vis_ms": 548.683,
+          "avg_ttft_ms": 892.387,
+          "total_decode_ms": 12296.598,
+          "agg_valid_decode_tps": 14.231578522775163,
+          "agg_step_decode_tps": 20.49347307279623,
+          "agg_e2e_tps": 13.571931426110499,
+          "peak_alloc_mb": 4517.96,
+          "peak_res_mb": 4566.0,
+          "nvml_peak_mb": 6310.11,
+          "quality_avg_score": 0.7375
+        }
+      ]
+    }
+  ]
+}
