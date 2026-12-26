@@ -4,7 +4,7 @@
 
 ## 队员信息与仓库信息
 
-- **组长**：[请填写姓名]（[请填写学号]）
+- **组长**：刘奕彤（2024141530098）
 - **上游原始仓库（fork 来源）**：`https://github.com/QwenLM/Qwen3-VL`（Apache-2.0，基准 commit `9658872`）
 - **核心仓库（代码 + commit 历史）**：`https://github.com/cu525/Qwen3-VL`（分支：`feat/stage4-repro-and-report` 等分阶段功能分支）
 - **资料仓库（文档 / 资料 / 日志 / PPT）**：`https://github.com/cu525/Qwen3-VL-materials`
